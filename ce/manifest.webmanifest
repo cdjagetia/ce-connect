@@ -1,0 +1,33 @@
+{
+ "id": "ce-register",
+ "name": "CE रजिस्टर — श्री गणेश स्टोन",
+ "short_name": "CE रजिस्टर",
+ "description": "चौधरी एंटरप्राइजेज · श्री गणेश स्टोन ट्रेडिंग का रोज़ का हिसाब",
+ "lang": "hi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0B1F3A",
+ "theme_color": "#0B1F3A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -27,6 +27,14 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F4EC
 #off{display:none;margin-top:6px;font-size:16px;color:#fff;text-align:center;padding:0 24px}
 #off button{margin-top:12px;background:#C8A24A;color:#0B1F3A;border:0;border-radius:10px;padding:10px 18px;font:700 16px 'Noto Serif Devanagari',serif}
 .foot{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;opacity:.6}
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(11,31,58,.55);font-family:'Tiro Devanagari Hindi',serif}
+.sheet.on{display:flex}
+.sheet .box{width:100%;max-width:520px;background:#FFFDF7;border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);border-top:3px solid #C8A24A}
+.sheet h3{margin:0 0 4px;font:700 19px 'Noto Serif Devanagari',serif;color:#0B1F3A}
+.sheet .fn{font-size:14px;color:#5b6475;margin-bottom:16px;word-break:break-all}
+.sheet .go{width:100%;border:0;border-radius:14px;padding:16px;font:700 18px 'Noto Serif Devanagari',serif;color:#0B1F3A;background:linear-gradient(135deg,#E9D9A6,#C8A24A);box-shadow:0 6px 18px rgba(200,162,74,.4)}
+.sheet .no{width:100%;margin-top:10px;border:1px solid #E6DCC0;border-radius:14px;padding:12px;font:700 15px 'Noto Serif Devanagari',serif;color:#0B1F3A;background:#fff}
+.sheet .tip{margin-top:12px;font-size:13px;color:#6b7280;text-align:center}
 </style>
 </head>
 <body>
@@ -34,13 +42,30 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F4EC
   <div class="bar" id="bar"><i></i></div>
   <div id="off">इंटरनेट नहीं मिल रहा — नेटवर्क चालू करके दोबारा खोलें।<br><button onclick="location.reload()">🔄 दोबारा कोशिश करें</button></div>
   <div class="foot">चौधरी एंटरप्राइजेज · श्री गणेश स्टोन ट्रेडिंग</div></div>
+<div class="sheet" id="sh"><div class="box"><h3>📤 चौधरी जी को रिपोर्ट भेजें</h3><div class="fn" id="shName"></div>
+  <button class="go" id="shGo">📤 WhatsApp पर भेजें (PDF + मैसेज)</button><button class="no" id="shNo">रद्द करें</button>
+  <div class="tip">अगली स्क्रीन में WhatsApp → चौधरी जी चुनें</div></div></div>
 <iframe id="app" title="हिसाब — मालिक" allow="camera; clipboard-write" src="https://script.google.com/macros/s/AKfycbxKyoVTkdlGg6jv4c0wEgAbLfknI499NE2_3pGYwVfazgJls96O9zaFgest6yue8oFm/exec?page=admin"></iframe>
 <script>
 const s=document.getElementById('splash'),f=document.getElementById('app');
 let done=false;const hide=()=>{if(done)return;done=true;setTimeout(()=>{s.style.opacity=0;setTimeout(()=>s.remove(),500)},600)};
-f.addEventListener('load',hide);setTimeout(hide,9000);
+f.addEventListener('load',()=>{hide();[1500,4000,9000].forEach(t=>setTimeout(()=>{try{const w=f.contentWindow;w.postMessage({ce:'pong'},'*');for(let i=0;i<w.frames.length;i++)w.frames[i].postMessage({ce:'pong'},'*')}catch(x){}},t))});setTimeout(hide,9000);
 function offline(){if(!navigator.onLine){document.getElementById('bar').style.display='none';document.getElementById('off').style.display='block'}}
 offline();addEventListener('offline',offline);addEventListener('online',()=>location.reload());
+
+/* मालिक पेज से PDF + मैसेज: फ़ोन की शेयर सूची यहीं (ऊपर के पेज से) खुलती है */
+let SH=null,SRC=null;const sh=document.getElementById('sh');
+addEventListener('message',e=>{const d=e.data||{};if(!d.ce)return;
+  if(d.ce==='ping'){try{e.source.postMessage({ce:'pong'},'*')}catch(x){}return}
+  if(d.ce==='share'&&d.b64){const bin=atob(d.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    SH={file:new File([u],d.name||'Hisab.pdf',{type:'application/pdf'}),text:d.text||'',wa:String(d.wa||'').replace(/\D/g,'')};SRC=e.source;
+    document.getElementById('shName').textContent='📄 '+SH.file.name;sh.classList.add('on')}});
+document.getElementById('shNo').onclick=()=>sh.classList.remove('on');
+document.getElementById('shGo').onclick=async()=>{if(!SH)return;
+  if(navigator.canShare&&navigator.canShare({files:[SH.file]})){try{await navigator.share({files:[SH.file],text:SH.text});sh.classList.remove('on');try{SRC.postMessage({ce:'shared'},'*')}catch(x){}return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(SH.text)}catch(x){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(SH.file);a.download=SH.file.name;document.body.appendChild(a);a.click();a.remove();
+  location.href='https://wa.me/'+SH.wa+'?text='+encodeURIComponent(SH.text);sh.classList.remove('on')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

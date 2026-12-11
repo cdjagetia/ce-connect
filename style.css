@@ -4,7 +4,7 @@
   --bg:#F2F4F8; --card:#fff; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --soft:#F8FAFC;
   --green:#059669; --red:#DC2626; --amber:#EA580C; --radius:18px;
   --shadow:0 12px 32px rgba(11,31,58,.07); --shadow-sm:0 2px 8px rgba(11,31,58,.05);
-  --font:'Mukta','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --num:'Inter',system-ui,sans-serif;
+  --font:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif; --num:'Noto Serif Devanagari','Tiro Devanagari Hindi',Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -171,3 +171,6 @@ table.led td.n,table.led th.n{text-align:right;white-space:nowrap;font-family:va
   .lh b{font:800 20px var(--num);color:var(--navy)}
 }
 .tw table.led th{top:0;z-index:1}
+
+/* Fonts (P Jagetia standard): body = Tiro Devanagari Hindi, bold/headings = Noto Serif Devanagari */
+b,strong,h1,h2,h3,.btn,.tile,.sec,label,th,.badge,.big,.kpi .v{font-family:var(--num)}

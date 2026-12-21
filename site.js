@@ -700,7 +700,7 @@ const prevHome = routes.home;
 routes.home = async function () {
   await prevHome();
   const u = me(); if (u.role === 'WORKER') return;
-  const tiles = document.querySelector('.tiles'); if (!tiles || tiles.querySelector('[href="#site"]')) return;
+  const tiles = document.querySelector('.tiles'); if (!tiles || tiles.querySelector('[href="#site"],[href="#siteroom"],[href="#ewb"],[href="#siteadmin"]')) return;
   const add = [];
   if (can('siteEntry')) add.push(['site', '📔', 'साइट डायरी', 'काम, कागज़, टैंकर, बारूद, ख़र्च', 'gold']);
   if (can('siteView')) add.push(['siteroom', '🏗️', 'साइट कंट्रोल रूम', 'सब साइटें एक नज़र में', can('siteEntry') ? '' : 'gold']);
